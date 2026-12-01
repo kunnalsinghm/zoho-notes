@@ -1,0 +1,41 @@
+<div class="app-container" [class.dark]="darkMode" [class.sidebar-closed]="!sidebarOpen">
+
+  <!-- Sidebar: always rendered, CSS handles slide animation via sidebar-closed class -->
+  <app-sidebar
+    [documents]="documents"
+    [currentDocId]="currentDocId"
+    (newDoc)="openNewModal()"
+    (openDoc)="previewDocument($event)"
+    (pinDoc)="onTogglePin($event)"
+    (collapse)="toggleSidebar()">
+  </app-sidebar>
+
+  <!-- Main area -->
+  <div class="editor-area">
+    <app-topbar
+      [darkMode]="darkMode"
+      (toggleSidebar)="toggleSidebar()"
+      (toggleDark)="toggleDarkMode()">
+    </app-topbar>
+    <app-empty-editor (newDoc)="openNewModal()"></app-empty-editor>
+  </div>
+
+  <!-- Modal -->
+  <app-document-modal
+    *ngIf="showModal"
+    [modalDoc]="modalDoc"
+    [modalDocId]="modalDocId"
+    [mode]="modalMode"
+    [initialContent]="modalInitialContent"
+    [isSaving]="isSaving"
+    [isDeleting]="isDeleting"
+    [savedStatus]="modalSavedStatus"
+    [(modalTitle)]="modalTitle"
+    (close)="closeModal()"
+    (save)="onSave()"
+    (autoSave)="onAutoSave()"
+    (delete)="onDelete()"
+    (switchToEdit)="onSwitchToEdit()">
+  </app-document-modal>
+
+</div>

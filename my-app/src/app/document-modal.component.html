@@ -1,0 +1,52 @@
+<div class="modal-overlay" (click)="close.emit()">
+  <div class="modal-box modal-box-tall" (click)="$event.stopPropagation()">
+
+    <!-- Header -->
+    <div class="modal-header">
+      <div class="modal-title-area">
+        <h2 class="modal-title" *ngIf="mode === 'preview'">{{ modalDoc?.title }}</h2>
+        <input
+          *ngIf="mode === 'edit'"
+          class="modal-title-input"
+          [value]="modalTitle"
+          (input)="onTitleInput($any($event.target).value)"
+          placeholder="Untitled"
+          maxlength="100" />
+      </div>
+      <button class="btn-icon-sm modal-close" (click)="close.emit()">✕</button>
+    </div>
+
+    <!-- Preview meta -->
+    <div class="modal-meta" *ngIf="mode === 'preview' && modalDoc?.updatedAt">
+      Last edited: {{ formatDate(modalDoc.updatedAt) }}
+    </div>
+
+    <!-- Preview content -->
+    <div class="modal-content" *ngIf="mode === 'preview'" [innerHTML]="modalDoc?.content"></div>
+
+    <!-- Edit: RTE + word count -->
+    <app-modal-editor
+      *ngIf="mode === 'edit'"
+      [initialContent]="initialContent"
+      [savedStatus]="savedStatus"
+      (autoSave)="autoSave.emit()">
+    </app-modal-editor>
+
+    <!-- Footer -->
+    <div class="modal-footer">
+      <ng-container *ngIf="mode === 'preview'">
+        <button class="btn-delete" (click)="delete.emit()">Delete</button>
+        <button class="btn-store" (click)="switchToEdit.emit()">✏️ Edit</button>
+      </ng-container>
+      <ng-container *ngIf="mode === 'edit'">
+        <button class="btn-delete" (click)="delete.emit()" [disabled]="!modalDocId || isDeleting">
+          {{ isDeleting ? 'Deleting...' : 'Delete' }}
+        </button>
+        <button class="btn-store" (click)="save.emit()" [disabled]="isSaving">
+          {{ isSaving ? 'Saving...' : 'Store' }}
+        </button>
+      </ng-container>
+    </div>
+
+  </div>
+</div>

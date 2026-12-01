@@ -1,0 +1,47 @@
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="sidebar-title">Documents</span>
+    <button class="btn-icon-sm" (click)="collapse.emit()" title="Collapse">✕</button>
+  </div>
+
+  <button class="btn-new-doc" (click)="newDoc.emit()">+ New Document</button>
+
+  <div class="search-box">
+    <input
+      type="text"
+      [(ngModel)]="searchQuery"
+      placeholder="🔍 Search documents..."
+      class="search-input" />
+  </div>
+
+  <div class="doc-section doc-section-pinned" *ngIf="pinnedDocs.length > 0">
+    <div class="section-label">📌 Pinned</div>
+    <app-doc-item
+      *ngFor="let doc of pinnedDocs"
+      [doc]="doc"
+      [active]="doc.id === currentDocId"
+      (select)="openDoc.emit($event)"
+      (pin)="pinDoc.emit($event)">
+    </app-doc-item>
+  </div>
+
+  <div class="doc-section doc-section-all">
+    <div class="section-label">
+      All Documents <span class="doc-count">{{ allDocs.length }}</span>
+    </div>
+    <app-doc-item
+      *ngFor="let doc of allDocs"
+      [doc]="doc"
+      [active]="doc.id === currentDocId"
+      (select)="openDoc.emit($event)"
+      (pin)="pinDoc.emit($event)">
+    </app-doc-item>
+    <div class="empty-state" *ngIf="allDocs.length === 0 && pinnedDocs.length === 0">
+      No documents yet. Create one!
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    <span>{{ documents.length }} document{{ documents.length !== 1 ? 's' : '' }}</span>
+  </div>
+</aside>
